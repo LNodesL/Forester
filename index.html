@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forester</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hud-wrap">
+      <section class="panel title">
+        <h1>Forester</h1>
+        <p>Calm adventure loop: gather, brew, explore, engage when ready.</p>
+      </section>
+      <section class="panel actions" id="actionsPanel">
+        <div class="action-row" id="rowTinyBoost">
+          <div class="action-buttons">
+            <button id="brewTinyBoost">Tiny Boost of Health</button>
+            <button id="vialTinyBoost" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">1🌸</div>
+        </div>
+        <div class="action-row" id="rowEntangle">
+          <div class="action-buttons">
+            <button id="brewEntangle">Entangle Enemies</button>
+            <button id="vialEntangle" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">1🫚</div>
+        </div>
+        <div class="action-row" id="rowThorny">
+          <div class="action-buttons">
+            <button id="brewThorny">Thorny Ointment</button>
+            <button id="vialThorny" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">1🌿</div>
+        </div>
+        <div class="action-row" id="rowDustWind">
+          <div class="action-buttons">
+            <button id="brewDustWind">Dust in the Wind</button>
+            <button id="vialDustWind" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">1✨</div>
+        </div>
+        <div class="action-row" id="rowFleet">
+          <div class="action-buttons">
+            <button id="brewFleet">Fleet Potion</button>
+            <button id="vialFleet" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">4🌿 4🌸 4🫚 4✨</div>
+        </div>
+        <div class="action-row" id="rowFleet2">
+          <div class="action-buttons">
+            <button id="brewFleet2">Fleet II Potion</button>
+            <button id="vialFleet2" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">4🌿 4🌸 4🫚 9✨</div>
+        </div>
+        <div class="action-row" id="rowFleet3">
+          <div class="action-buttons">
+            <button id="brewFleet3">Fleet III Potion</button>
+            <button id="vialFleet3" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">4🌿 4🌸 4🫚 14✨</div>
+        </div>
+        <div class="action-row" id="rowArcane">
+          <div class="action-buttons">
+            <button id="brewArcane">Arcane Potion</button>
+            <button id="vialArcane" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">14✨ 7🫚</div>
+        </div>
+        <div class="action-row" id="rowGatherer">
+          <div class="action-buttons">
+            <button id="brewGatherer">Gatherer Potion</button>
+            <button id="vialGatherer" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">15🌿 15🌸 15🫚 15✨</div>
+        </div>
+        <div class="action-row" id="rowGatherer2">
+          <div class="action-buttons">
+            <button id="brewGatherer2">Gatherer II Potion</button>
+            <button id="vialGatherer2" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">30🌿 30🌸 30🫚 30✨</div>
+        </div>
+        <div class="action-row" id="rowGatherer3">
+          <div class="action-buttons">
+            <button id="brewGatherer3">Gatherer III Potion</button>
+            <button id="vialGatherer3" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">45🌿 45🌸 45🫚 45✨</div>
+        </div>
+        <div class="action-row" id="rowSmallHeal">
+          <div class="action-buttons">
+            <button id="healSmall">Small Heal</button>
+            <button id="vialSmall" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">2🌸</div>
+        </div>
+        <div class="action-row" id="rowLargeHeal">
+          <div class="action-buttons">
+            <button id="healLarge">Large Heal</button>
+            <button id="vialLarge" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">5🌸</div>
+        </div>
+        <div class="action-row" id="rowGreatHeal">
+          <div class="action-buttons">
+            <button id="healGreat">Great Heal</button>
+            <button id="vialGreat" class="vial-btn" title="Brew into vial">🧪</button>
+          </div>
+          <div class="cost-line">3🫚 2🌸</div>
+        </div>
+        <button id="conjureCauldron">Conjure Cauldron (Spell)</button>
+      </section>
+      <section class="panel legend">
+        <p id="legendText">
+          Move: <kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd> | Combat:
+          <kbd>Q</kbd> melee, <kbd>C</kbd> conjure, <kbd>1-8</kbd> use vial.
+        </p>
+        <div class="equipped-tools" id="equippedTools"></div>
+      </section>
+    </main>
+    <section class="panel quest-log" id="questLog">
+      <h2>Quest Log</h2>
+      <p class="quest-focus" id="questFocus">Settle in and gather nearby ingredients.</p>
+      <ul class="quest-items" id="questItems"></ul>
+    </section>
+    <section class="resource-bar" id="resourceBar">
+      <button id="togglePotionBook" class="resource-slot book-toggle" type="button">📖 Book</button>
+      <div class="resource-slot"><span class="icon">🌿</span><span id="herbs">0</span></div>
+      <div class="resource-slot"><span class="icon">🌸</span><span id="flowers">0</span></div>
+      <div class="resource-slot"><span class="icon">🫚</span><span id="roots">0</span></div>
+      <div class="resource-slot"><span class="icon">✨</span><span id="dust">0</span></div>
+      <div class="resource-slot"><span class="icon">⛏️</span><span id="ores">0</span></div>
+      <div class="resource-slot"><span class="icon">💎</span><span id="gems">0</span></div>
+      <div class="resource-slot"><span class="icon">🪵</span><span id="wood">0</span></div>
+    </section>
+    <section class="potion-book hidden" id="potionBook">
+      <div class="book-head">
+        <h2>Potion Book</h2>
+        <button id="closePotionBook" class="book-close" type="button" aria-label="Close potion book">
+          ✕
+        </button>
+      </div>
+      <div class="book-filters" id="potionBookFilters">
+        <button type="button" data-filter="craftable">Craftable Now</button>
+        <button type="button" data-filter="known">All Known</button>
+        <button type="button" data-filter="unknown">Unknown Potions</button>
+      </div>
+      <div class="book-list" id="potionBookList"></div>
+    </section>
+    <section class="vial-bar" id="vialBar">
+      <div class="vial-slots">
+        <div class="action-slot fixed-slot" id="slotBolt"><span class="key">E</span><span class="slot-content"></span></div>
+        <div class="action-slot fixed-slot" id="slotConjure"><span class="key">C</span><span class="slot-content"></span></div>
+        <div class="action-slot fixed-slot" id="slotBuilder"><span class="key">B</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="0"><span class="key">1</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="1"><span class="key">2</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="2"><span class="key">3</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="3"><span class="key">4</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="4"><span class="key">5</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="5"><span class="key">6</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="6"><span class="key">7</span><span class="slot-content"></span></div>
+        <div class="action-slot vial-slot" data-slot="7"><span class="key">8</span><span class="slot-content"></span></div>
+      </div>
+    </section>
+    <section class="cauldron-menu hidden" id="cauldronMenu">
+      <button id="menuFly">Flying Cauldron</button>
+      <button id="menuTake">Take Cauldron</button>
+      <button id="menuBook">Open Recipes Book</button>
+    </section>
+    <canvas id="game" width="1280" height="720"></canvas>
+    <script src="game.js"></script>
+  </body>
+</html>
